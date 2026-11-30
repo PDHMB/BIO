@@ -36,6 +36,8 @@ const articleElements = Array.from(document.querySelectorAll(
 const originalArticleContent = new Map(
   articleElements.map((element) => [element, element.innerHTML])
 );
+const i18nElements = Array.from(document.querySelectorAll("[data-i18n]"));
+const originalI18nText = new Map(i18nElements.map((element) => [element, element.textContent]));
 const articleHeading = document.querySelector(".article-header h1");
 const originalArticleHeading = articleHeading?.innerHTML;
 const timeElements = Array.from(document.querySelectorAll("time"));
@@ -148,8 +150,15 @@ function renderPreferences() {
   const text = translations[language];
   root.lang = language;
   root.dataset.theme = theme;
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    element.textContent = text[element.dataset.i18n];
+  i18nElements.forEach((element) => {
+    const translated = text[element.dataset.i18n];
+    if (translated !== undefined) {
+      element.textContent = translated;
+    } else {
+      element.textContent = language === "pl"
+        ? (element.dataset.plText || originalI18nText.get(element))
+        : originalI18nText.get(element);
+    }
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
     element.placeholder = text[element.dataset.i18nPlaceholder];
