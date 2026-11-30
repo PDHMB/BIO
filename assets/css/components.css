@@ -63,6 +63,7 @@ button.control[aria-pressed="true"] { font-weight: 700; text-decoration: none; }
   box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 70%, #000);
 }
 .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.game-icon-excel { border-color: #217346; background: #217346; box-shadow: 0 5px 0 #185c37; }
 .video-card h3 a::before { content: "▶ "; color: var(--accent); }
 .video-card:hover { border-color: var(--accent); }
 .footer-flags { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
