@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9VH7BLE4X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-P9VH7BLE4X");
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DataDash - collect data assets and avoid analytics chaos.">
+  <meta name="theme-color" content="#07111f">
+  <title>DataDash - Collect the data. Avoid the chaos.</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../games.html">← Back to Games</a>
+    <div class="top-actions">
+      <button id="sound-button" class="icon-button" type="button" aria-label="Turn sound on" aria-pressed="false">♫</button>
+      <button id="help-button" class="icon-button" type="button" aria-label="How to play">?</button>
+    </div>
+  </header>
+
+  <main class="game-container">
+    <section class="hero">
+      <p class="eyebrow">Data Arcade · Collect · Survive</p>
+      <h1>Data<span>Dash</span></h1>
+      <p>Collect the data. Avoid the chaos.</p>
+    </section>
+
+    <section class="hud" aria-label="Game statistics">
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>High score</span><strong id="high-score">0</strong></div>
+      <div><span>Level</span><strong id="level">1</strong></div>
+      <div><span>Lives</span><strong id="lives">3</strong></div>
+    </section>
+
+    <section class="arcade-card">
+      <div class="game-toolbar">
+        <button id="daily-button" class="secondary-button" type="button" aria-pressed="false">Daily Challenge</button>
+        <div class="status-pills">
+          <span id="power-status">No power-up</span>
+          <span id="asset-status">0 / 0 assets</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="pause-button" class="secondary-button" type="button">Pause</button>
+          <button id="restart-button" class="primary-button" type="button">Restart</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game-canvas" width="900" height="650" aria-label="DataDash game board"></canvas>
+        <div class="level-banner" id="level-banner" aria-live="polite"></div>
+        <div class="game-overlay" id="game-overlay" hidden>
+          <p class="eyebrow" id="overlay-kicker">Run paused</p>
+          <h2 id="overlay-title">Data pipeline paused</h2>
+          <p id="overlay-message"></p>
+          <button class="primary-button" id="overlay-button" type="button">Continue</button>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <button type="button" data-direction="up" aria-label="Move up">▲</button>
+        <button type="button" data-direction="left" aria-label="Move left">◀</button>
+        <button type="button" data-direction="down" aria-label="Move down">▼</button>
+        <button type="button" data-direction="right" aria-label="Move right">▶</button>
+      </div>
+    </section>
+
+    <section class="legend" aria-label="Game legend">
+      <div class="legend-group"><strong>COLLECT</strong><span>📄 CSV</span><span>📗 Excel</span><span>📊 Power BI</span><span>🐍 Python</span><span>🗄 SQL</span><span>⚙️ ETL</span></div>
+      <div class="legend-group danger"><strong>AVOID</strong><span>Ø Missing Values</span><span>≠ Duplicate Records</span><span>⚠ Dirty Data</span><span>⛓ Broken ETL Pipeline</span></div>
+      <div class="legend-group power"><strong>POWER-UPS</strong><span>🛡 Data Quality Shield</span><span>⚡ SQL Speed Boost</span><span>🐍 Python Auto Collect</span></div>
+    </section>
+
+    <section class="bottom-panels">
+      <article class="panel">
+        <h2>Achievements</h2>
+        <div id="achievements" class="achievements"></div>
+      </article>
+      <article class="panel">
+        <h2>Controls</h2>
+        <p>Move with <strong>Arrow keys</strong> or <strong>WASD</strong>. Movement continues until you change direction or meet a wall. On mobile, use the directional controls.</p>
+        <p><strong>Shield</strong> blocks one hit, <strong>Speed Boost</strong> increases movement, and <strong>Auto Collect</strong> gathers nearby data.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Created by Magda Bronowska</span>
+      <a href="../index.html">Back to Portfolio</a>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <section class="modal">
+      <button class="modal-close" data-close-modal type="button" aria-label="Close">×</button>
+      <p class="eyebrow">How to play</p>
+      <h2 id="help-title">Keep the data flowing.</h2>
+      <p>Collect every CSV, Excel, Power BI, Python, SQL, and ETL asset. Avoid Missing Values, Duplicate Records, Dirty Data, and Broken ETL Pipeline alerts.</p>
+      <p>Collecting a power-up activates a temporary Data Quality Shield, SQL Speed Boost, or Python Auto Collect.</p>
+      <button class="primary-button" id="start-button" type="button">Start DataDash</button>
+    </section>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
