@@ -207,7 +207,7 @@ addCopyButtons();
 document.querySelectorAll("[data-track-game]").forEach((link) => {
   link.addEventListener("click", () => {
     if (typeof window.gtag === "function") {
-      const gameNames = { datadoku: "DataDoku", "data-stacker": "Data Stacker", "inbox-sweeper": "Inbox Sweeper" };
+      const gameNames = { datadoku: "DataDoku", "data-stacker": "Data Stacker", "inbox-sweeper": "Inbox Sweeper", excelkakuro: "ExcelKakuro", datadash: "DataDash" };
       const gameName = gameNames[link.dataset.trackGame] || "Workdle";
       window.gtag("event", "portfolio_game_open", { game_name: gameName });
     }
